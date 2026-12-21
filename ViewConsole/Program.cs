@@ -1,21 +1,23 @@
 using System.Text;
 using BusinessLogic;
+using DataAccessLayer; 
 
 namespace ViewConsole
 {
     class Program
     {
-        static Logic logic = new Logic();
+        static IRepository repository = new EfRepository();
+        static Logic logic = new Logic(repository);
 
         static void Main()
         {
             Console.OutputEncoding = Encoding.UTF8;
 
-            logic.AddStudent("Иванов И.И.", "Программная инженерия", "пинж");
-            logic.AddStudent("Петров П.П.", "Программная инженерия", "пинж");
-            logic.AddStudent("Сидорова А.А.", "Прикладная информатика", "пинф");
-            logic.AddStudent("Кузнецов К.К.", "Прикладная математика", "примат");
-            logic.AddStudent("Смирнова С.С.", "Прикладная информатика", "пинф");
+            //logic.AddStudent("Иванов И.И.", "Программная инженерия", "пинж");
+            //logic.AddStudent("Петров П.П.", "Программная инженерия", "пинж");
+            //logic.AddStudent("Сидорова А.А.", "Прикладная информатика", "пинф");
+            //logic.AddStudent("Кузнецов К.К.", "Прикладная математика", "примат");
+            //logic.AddStudent("Смирнова С.С.", "Прикладная информатика", "пинф");
 
             while (true)
             {

@@ -1,12 +1,21 @@
 using Model;
+using DataAccessLayer;
 
 namespace BusinessLogic
 {
     public class Logic
     {
-        private List<Student> students = new List<Student>();
+        private readonly IRepository _repository;
 
-        public int Count { get { return students.Count; } }
+        public Logic(IRepository repository)
+        {
+            _repository = repository;
+        }
+
+        public int Count 
+        { 
+            get { return _repository.ReadAll().Count; } 
+        }
 
         public static bool IsNameValid(string name)
         {
@@ -18,40 +27,36 @@ namespace BusinessLogic
             if (!IsNameValid(name))
                 return false;
 
-            students.Add(new Student
+            var student = new Student
             {
                 Name = name,
                 Speciality = speciality,
                 Group = group
-            });
+            };
+            
+            _repository.Create(student);
             return true;
-        }
-
-        public void DeleteStudent(string name, string speciality, string group)
-        {
-            var student = students.FirstOrDefault(s =>
-                s.Name == name && s.Speciality == speciality && s.Group == group);
-
-            if (student != null)
-                students.Remove(student);
         }
 
         public void DeleteAt(int index)
         {
+            var students = _repository.ReadAll();
             if (index >= 0 && index < students.Count)
-                students.RemoveAt(index);
+            {
+                _repository.Delete(students[index].Id);
+            }
         }
 
         public List<string[]> GetTableRows()
         {
-            return students
+            return _repository.ReadAll()
                 .Select(s => new[] { s.Name, s.Speciality, s.Group })
                 .ToList();
         }
 
         public Dictionary<string, int> GetHistogram()
         {
-            return students
+            return _repository.ReadAll()
                 .GroupBy(s => s.Speciality)
                 .ToDictionary(g => g.Key, g => g.Count());
         }

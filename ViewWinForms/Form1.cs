@@ -1,14 +1,23 @@
 using BusinessLogic;
+using DataAccessLayer; // Подключаем слой доступа к данным
+using Model;
 
 namespace ViewWinForms
 {
     public partial class Form1 : Form
     {
-        Logic logic = new Logic();
+        // 1. Создаем репозиторий Dapper (работа с БД)
+        private readonly IRepository repository = new DapperRepository();
+
+        // 2. Объявляем логику
+        private Logic logic;
 
         public Form1()
         {
             InitializeComponent();
+
+            // 3. Передаем репозиторий в логику
+            logic = new Logic(repository);
 
             dataGridView1.Columns.Add("Name", "ФИО");
             dataGridView1.Columns.Add("Speciality", "Специальность");
