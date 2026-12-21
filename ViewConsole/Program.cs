@@ -1,13 +1,15 @@
 using System.Text;
 using BusinessLogic;
-using DataAccessLayer; 
+using System.Text;
+using BusinessLogic;
+using Ninject;
 
 namespace ViewConsole
 {
     class Program
     {
-        static IRepository repository = new EfRepository();
-        static Logic logic = new Logic(repository);
+        static IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
+        static Logic logic = ninjectKernel.Get<Logic>();
 
         static void Main()
         {

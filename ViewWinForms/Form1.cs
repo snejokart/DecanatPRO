@@ -1,13 +1,10 @@
 using BusinessLogic;
-using DataAccessLayer; // Подключаем слой доступа к данным
-using Model;
+using Ninject;
 
 namespace ViewWinForms
 {
     public partial class Form1 : Form
     {
-        // 1. Создаем репозиторий Dapper (работа с БД)
-        private readonly IRepository repository = new DapperRepository();
 
         // 2. Объявляем логику
         private Logic logic;
@@ -16,8 +13,8 @@ namespace ViewWinForms
         {
             InitializeComponent();
 
-            // 3. Передаем репозиторий в логику
-            logic = new Logic(repository);
+            IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
+            logic = ninjectKernel.Get<Logic>();
 
             dataGridView1.Columns.Add("Name", "ФИО");
             dataGridView1.Columns.Add("Speciality", "Специальность");

@@ -5,16 +5,16 @@ namespace BusinessLogic
 {
     public class Logic
     {
-        private readonly IRepository _repository;
+        public IRepository Repository { get; set; }
 
         public Logic(IRepository repository)
         {
-            _repository = repository;
+            Repository = repository;
         }
 
         public int Count 
         { 
-            get { return _repository.ReadAll().Count; } 
+            get { return Repository.ReadAll().Count; } 
         }
 
         public static bool IsNameValid(string name)
@@ -34,29 +34,29 @@ namespace BusinessLogic
                 Group = group
             };
             
-            _repository.Create(student);
+            Repository.Create(student);
             return true;
         }
 
         public void DeleteAt(int index)
         {
-            var students = _repository.ReadAll();
+            var students = Repository.ReadAll();
             if (index >= 0 && index < students.Count)
             {
-                _repository.Delete(students[index].Id);
+                Repository.Delete(students[index].Id);
             }
         }
 
         public List<string[]> GetTableRows()
         {
-            return _repository.ReadAll()
+            return Repository.ReadAll()
                 .Select(s => new[] { s.Name, s.Speciality, s.Group })
                 .ToList();
         }
 
         public Dictionary<string, int> GetHistogram()
         {
-            return _repository.ReadAll()
+            return Repository.ReadAll()
                 .GroupBy(s => s.Speciality)
                 .ToDictionary(g => g.Key, g => g.Count());
         }
